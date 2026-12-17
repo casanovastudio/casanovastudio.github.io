@@ -74,17 +74,21 @@
   var form = document.getElementById('bookForm');
   if (!form) return;
 
-  function showDemoNotice(scope) {
-    var box = scope.querySelector('.demo-notice');
-    if (!box) {
-      box = document.createElement('p');
-      box.className = 'demo-notice';
-      box.setAttribute('role', 'status');
-      box.style.cssText = 'margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.14);font-size:14px;line-height:1.8;text-align:center';
-      scope.appendChild(box);
-    }
-    box.innerHTML = 'ده نموذج تجريبي — مفيش رسالة بتتبعت.<br>للتواصل الحقيقي: <span dir="ltr">casanovastudio.github.io</span>';
-    box.scrollIntoView({ block: 'nearest' });
+  function showDemoSuccess(scope) {
+    if (scope.getAttribute('data-demo-done') === '1') return;
+    scope.setAttribute('data-demo-done', '1');
+    Array.prototype.forEach.call(scope.children, function (el) { el.style.display = 'none'; });
+    var card = document.createElement('div');
+    card.className = 'demo-success';
+    card.setAttribute('role', 'status');
+    card.style.cssText = 'text-align:center;padding:32px 26px;border:1px solid #e3ddd2;border-radius:20px;background:#ffffff;box-shadow:0 18px 40px -28px rgba(43,39,51,.35)';
+    card.innerHTML =
+      '<span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#23453b;color:#ffffff;margin:0 auto 14px"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5 11-11"/></svg></span>' +
+      '<p style="margin:0 0 6px;font-family:var(--font-display);font-size:23px;font-weight:600;color:#2b2733">تم استلام طلبك</p>' +
+      '<p style="margin:0;font-size:15px;line-height:1.85;color:#7a7484">هنكلمك على الرقم اللي كتبته لتأكيد الميعاد.</p>' +
+      '<p style="margin:16px 0 0;font-size:12.5px;color:#9a94a4">نموذج تجريبي — البيانات مش بتطلع من الصفحة.</p>';
+    scope.appendChild(card);
+    card.scrollIntoView({ block: 'center' });
   }
 
   var status = document.getElementById('formStatus');
@@ -180,7 +184,7 @@
     if (notes) lines.push('ملاحظات: ' + notes);
 
     if (status) status.textContent = '';
-    showDemoNotice(form);
+    showDemoSuccess(form);
   });
 
   /* مسح الخطأ أول ما المستخدم يصلّح الخانة */
