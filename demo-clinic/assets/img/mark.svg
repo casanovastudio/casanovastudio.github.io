@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="أثير">
+  <circle cx="20" cy="20" r="19" fill="#23453b"/>
+  <path d="M20 29c0-6 3.4-10.4 9-12-1.2 6.6-4.6 10.6-9 12Z" fill="#dfe7d9"/>
+  <path d="M20 29c0-5.2-2.8-9-7.6-10.4 1 5.7 3.9 9.1 7.6 10.4Z" fill="#b5644a"/>
+  <circle cx="20" cy="30.4" r="1.6" fill="#f7f4ee"/>
+</svg>
