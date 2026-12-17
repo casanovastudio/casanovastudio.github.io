@@ -233,17 +233,21 @@
   var form = document.getElementById('joinForm');
   if (!form) return;
 
-  function showDemoNotice(scope) {
-    var box = scope.querySelector('.demo-notice');
-    if (!box) {
-      box = document.createElement('p');
-      box.className = 'demo-notice';
-      box.setAttribute('role', 'status');
-      box.style.cssText = 'margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.14);font-size:14px;line-height:1.8;text-align:center';
-      scope.appendChild(box);
-    }
-    box.innerHTML = 'ده نموذج تجريبي — مفيش رسالة بتتبعت.<br>للتواصل الحقيقي: <span dir="ltr">casanovastudio.github.io</span>';
-    box.scrollIntoView({ block: 'nearest' });
+  function showDemoSuccess(scope) {
+    if (scope.getAttribute('data-demo-done') === '1') return;
+    scope.setAttribute('data-demo-done', '1');
+    Array.prototype.forEach.call(scope.children, function (el) { el.style.display = 'none'; });
+    var card = document.createElement('div');
+    card.className = 'demo-success';
+    card.setAttribute('role', 'status');
+    card.style.cssText = 'text-align:center;padding:32px 24px;border:1px solid rgba(216,255,62,.28);border-radius:3px;background:#14160f';
+    card.innerHTML =
+      '<span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#d8ff3e;color:#0d0e0c;margin:0 auto 14px"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5 11-11"/></svg></span>' +
+      '<p style="margin:0 0 6px;font-family:var(--font-display);font-size:22px;font-weight:700;color:#f2f0e9">تم استلام طلبك</p>' +
+      '<p style="margin:0;font-size:15px;line-height:1.85;color:#9ca294">هنكلمك على الرقم اللي كتبته لتأكيد الحصة التجريبية.</p>' +
+      '<p style="margin:16px 0 0;font-size:12.5px;color:#6f7566">نموذج تجريبي — البيانات مش بتطلع من الصفحة.</p>';
+    scope.appendChild(card);
+    card.scrollIntoView({ block: 'center' });
   }
 
   var errorBox = document.getElementById('formError');
@@ -296,6 +300,6 @@
     var notes = (document.getElementById('notes') || {}).value || '';
     if (notes.trim()) lines.push('ملاحظات: ' + notes.trim());
 
-    showDemoNotice(form);
+    showDemoSuccess(form);
   });
 })();
