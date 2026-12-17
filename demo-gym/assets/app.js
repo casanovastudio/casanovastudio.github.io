@@ -229,7 +229,7 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- 8. فورم الحجز → واتساب ---------- */
+  /* ---------- 8. فورم الحجز ---------- */
   var form = document.getElementById('joinForm');
   if (!form) return;
 
