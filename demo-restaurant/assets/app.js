@@ -166,7 +166,19 @@
   var form = document.getElementById('bookingForm');
   if (!form) return;
 
-  var WA_NUMBER = form.getAttribute('data-wa') || '201000000000';
+  function showDemoNotice(scope) {
+    var box = scope.querySelector('.demo-notice');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'demo-notice';
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.14);font-size:14px;line-height:1.8;text-align:center';
+      scope.appendChild(box);
+    }
+    box.innerHTML = 'ده نموذج تجريبي — مفيش رسالة بتتبعت.<br>للتواصل الحقيقي: <span dir="ltr">casanovastudio.github.io</span>';
+    box.scrollIntoView({ block: 'nearest' });
+  }
+
   var errorBox = document.getElementById('formError');
   var nameInput = document.getElementById('name');
   var phoneInput = document.getElementById('phone');
@@ -228,8 +240,6 @@
       'ملاحظات: ' + ((notes && notes.value.trim()) || 'مفيش')
     ];
 
-    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-    var win = window.open(url, '_blank', 'noopener');
-    if (!win) window.location.href = url;
+    showDemoNotice(form);
   });
 })();
