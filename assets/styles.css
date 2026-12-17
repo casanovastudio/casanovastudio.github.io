@@ -131,6 +131,8 @@ h1, h2, h3 {
 }
 
 .brand { display: flex; align-items: center; gap: .55rem; }
+.brand-block { display: flex; flex-direction: column; gap: .3rem; }
+.brand-role { font-size: .58rem; letter-spacing: .2em; color: var(--muted); }
 .brand-name {
   font-family: var(--font-mono);
   font-size: .82rem;
