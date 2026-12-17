@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+
+<div class="demo-flag" role="note" style="position:fixed;z-index:2147483000;left:14px;bottom:92px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#111;color:#fff;font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;box-shadow:0 8px 22px rgba(0,0,0,.28);pointer-events:none">ديمو · نموذج تجريبي</div>
 <a class="skip-link" href="#main">تخطي للمحتوى</a>
 
 <header class="topbar" id="topbar">
@@ -231,7 +233,7 @@
         <p class="place-note">باركينج في الشارع الجانبي، والمحطة على ٣ دقايق مشي.</p>
         <div class="place-actions">
           <a class="btn btn--volt" href="https://www.google.com/maps/search/?api=1&amp;query=Volt+Gym+Smouha+Alexandria" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
-          <a class="btn btn--line" href="tel:+201000000000" dir="ltr">0100 000 0000</a>
+          <a class="btn btn--line" data-demo-noop="1" aria-disabled="true" dir="ltr">0100 000 0000</a>
         </div>
       </div>
 
@@ -267,7 +269,7 @@
         </ul>
       </div>
 
-      <form class="form" id="joinForm" data-wa="201000000000" novalidate>
+      <form class="form" id="joinForm" data-demo="1" novalidate>
         <div class="field">
           <label for="name">الاسم</label>
           <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك" required>
@@ -332,7 +334,7 @@
       <a href="#join">انضم</a>
     </nav>
     <div class="footer-contact">
-      <a href="tel:+201000000000" dir="ltr">0100 000 0000</a>
+      <a data-demo-noop="1" aria-disabled="true" dir="ltr">0100 000 0000</a>
       <a href="mailto:hello@volt.example">hello@volt.example</a>
     </div>
   </div>
@@ -345,7 +347,7 @@
 
 <div class="dock" aria-hidden="false">
   <a class="dock-btn dock-btn--main" href="#join">احجز حصة مجانية</a>
-  <a class="dock-btn dock-btn--wa" href="https://wa.me/201000000000?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83." target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
+  <a class="dock-btn dock-btn--wa" data-demo-noop="1" aria-disabled="true" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.5-1.1a.4.4 0 0 0 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c1.6.6 1.9.5 2.3.5a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
   </a>
 </div>
