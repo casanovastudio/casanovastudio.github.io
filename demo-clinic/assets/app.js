@@ -179,6 +179,7 @@
     var notes = form.notes.value.trim();
     if (notes) lines.push('ملاحظات: ' + notes);
 
+    if (status) status.textContent = '';
     showDemoNotice(form);
   });
 
