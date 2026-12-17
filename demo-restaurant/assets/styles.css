@@ -615,7 +615,7 @@ body.nav-open .fab { opacity: 0; pointer-events: none; transform: translateY(12p
 }
 .footer-bottom p { margin: 0; }
 
-/* ---------- 13. زر واتساب العائم ---------- */
+/* ---------- 13. زر عائم (غير مستخدم) ---------- */
 .fab {
   position: fixed;
   z-index: 50;
